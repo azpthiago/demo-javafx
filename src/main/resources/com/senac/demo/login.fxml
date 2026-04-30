@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+    Tela de Login — login.fxml
+    Define o layout visual da tela de acesso ao sistema.
+    fx:controller vincula este arquivo ao LoginController, que trata os eventos dos botões.
+-->
+
+<!-- Para utilizar no seu projeto modifique o caminho da linha fx:controller para o mesmo do seu arquivo padrão.-->
+<AnchorPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.senac.demo.controllers.LoginController"
+            prefHeight="460" prefWidth="420"
+            style="-fx-background-color: #f5f5f5;">
+
+    <!--
+        VBox: organiza os filhos em coluna (verticalmente), um abaixo do outro.
+        alignment="CENTER" centraliza tudo. As âncoras 0/0/0/0 fazem o VBox preencher o AnchorPane inteiro.
+    -->
+    <VBox alignment="CENTER" spacing="0"
+          AnchorPane.topAnchor="0" AnchorPane.bottomAnchor="0"
+          AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+
+        <!-- Cabeçalho verde com o nome do sistema -->
+        <VBox alignment="CENTER" spacing="6"
+              style="-fx-background-color: #1b5e20; -fx-padding: 36 40 32 40;">
+            <!-- Label: componente de texto não editável -->
+            <Label text="Sistema RH"
+                   style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Label text="Gestão de Recursos Humanos"
+                   style="-fx-font-size: 13px; -fx-text-fill: #a5d6a7;"/>
+        </VBox>
+
+        <!-- Formulário de login com fundo branco -->
+        <VBox spacing="14" style="-fx-padding: 36 50 36 50; -fx-background-color: white;">
+
+            <!-- Campo Usuário: label + TextField empilhados verticalmente -->
+            <VBox spacing="4">
+                <Label text="Usuário" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                <!-- fx:id="txtUsuario" permite que o LoginController acesse este campo via @FXML -->
+                <TextField fx:id="txtUsuario" promptText="Digite seu usuário"
+                           prefHeight="36" style="-fx-font-size: 13px;"/>
+            </VBox>
+
+            <!-- Campo Senha: PasswordField exibe "●●●●" em vez do texto digitado -->
+            <VBox spacing="4">
+                <Label text="Senha" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                <PasswordField fx:id="txtSenha" promptText="Digite sua senha"
+                               prefHeight="36" style="-fx-font-size: 13px;"/>
+            </VBox>
+
+            <!-- Label de erro: inicialmente invisível (visible="false"), exibido pelo controller quando necessário -->
+            <Label fx:id="lblErro" text=""
+                   style="-fx-text-fill: #c62828; -fx-font-size: 12px;" visible="false"
+                   wrapText="true"/>
+
+            <!--
+                Botão Entrar: onAction="#entrar" chama o método entrar() no LoginController ao clicar.
+                maxWidth="Infinity" faz o botão ocupar toda a largura disponível.
+            -->
+            <Button fx:id="btnEntrar" text="Entrar" onAction="#entrar"
+                    maxWidth="Infinity" prefHeight="40"
+                    style="-fx-background-color: #2e7d32; -fx-text-fill: white;
+                           -fx-font-size: 14px; -fx-font-weight: bold;
+                           -fx-cursor: hand;"/>
+
+            <!-- Dica com as credenciais padrão para facilitar os testes -->
+            <Label text="usuario: admin  |  senha: 1234"
+                   style="-fx-text-fill: #aaa; -fx-font-size: 11px;" alignment="CENTER"
+                   maxWidth="Infinity"/>
+        </VBox>
+    </VBox>
+</AnchorPane>

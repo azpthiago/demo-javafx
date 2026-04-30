@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+    Tela Principal — main.fxml
+    Define o layout da tela principal após o login.
+    Usa BorderPane como container raiz: divide a tela em regiões (top, left, center, bottom).
+    fx:controller vincula ao MainController, que trata os cliques do menu.
+-->
+
+<!-- Para utilizar no seu projeto modifique o caminho da linha fx:controller para o mesmo do seu arquivo padrão.-->
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.senac.demo.controllers.MainController"
+            minHeight="600" minWidth="900">
+
+    <!-- Região "top": barra de cabeçalho verde no topo da janela -->
+    <top>
+        <!-- HBox: organiza filhos em linha (horizontalmente) -->
+        <HBox alignment="CENTER_LEFT" spacing="16"
+              style="-fx-background-color: #1b5e20; -fx-padding: 10 20 10 20;">
+            <Label text="Sistema RH"
+                   style="-fx-text-fill: white; -fx-font-size: 17px; -fx-font-weight: bold;"/>
+            <!-- Region com HBox.hgrow="ALWAYS" funciona como espaçador flexível (empurra itens para a direita) -->
+            <Region HBox.hgrow="ALWAYS"/>
+            <!-- fx:id="lblUsuario" será preenchido pelo controller com o nome do usuário logado -->
+            <Label fx:id="lblUsuario" text=""
+                   style="-fx-text-fill: #c8e6c9; -fx-font-size: 12px;"/>
+            <!-- Separator: linha divisória vertical entre o nome do usuário e o botão Sair -->
+            <Separator orientation="VERTICAL" style="-fx-background-color: #4caf50;"/>
+            <!-- Botão Sair: onAction="#sair" chama o método sair() no MainController -->
+            <Button text="Sair" onAction="#sair"
+                    style="-fx-background-color: transparent; -fx-text-fill: white;
+                           -fx-cursor: hand; -fx-border-color: #4caf50; -fx-border-radius: 3;
+                           -fx-padding: 4 12 4 12;"/>
+        </HBox>
+    </top>
+
+    <!-- Região "left": barra de navegação lateral com os itens do menu -->
+    <left>
+        <VBox spacing="4" minWidth="185"
+              style="-fx-background-color: #2e7d32; -fx-padding: 16 8 16 8;">
+
+            <!-- Título da seção do menu -->
+            <Label text="MENU" style="-fx-text-fill: #a5d6a7; -fx-font-size: 11px;
+                                      -fx-font-weight: bold; -fx-padding: 0 0 6 8;"/>
+
+            <!-- Cada botão chama um método diferente no MainController via onAction -->
+            <Button text="  Funcionarios" onAction="#abrirFuncionarios"
+                    maxWidth="Infinity" alignment="CENTER_LEFT"
+                    style="-fx-background-color: transparent; -fx-text-fill: white;
+                           -fx-font-size: 13px; -fx-padding: 9 12 9 12; -fx-cursor: hand;"/>
+            <Button text="  Ferias" onAction="#abrirFerias"
+                    maxWidth="Infinity" alignment="CENTER_LEFT"
+                    style="-fx-background-color: transparent; -fx-text-fill: white;
+                           -fx-font-size: 13px; -fx-padding: 9 12 9 12; -fx-cursor: hand;"/>
+            <Button text="  Avaliacoes" onAction="#abrirAvaliacao"
+                    maxWidth="Infinity" alignment="CENTER_LEFT"
+                    style="-fx-background-color: transparent; -fx-text-fill: white;
+                           -fx-font-size: 13px; -fx-padding: 9 12 9 12; -fx-cursor: hand;"/>
+            <Button text="  Relatorios" onAction="#abrirRelatorios"
+                    maxWidth="Infinity" alignment="CENTER_LEFT"
+                    style="-fx-background-color: transparent; -fx-text-fill: white;
+                           -fx-font-size: 13px; -fx-padding: 9 12 9 12; -fx-cursor: hand;"/>
+        </VBox>
+    </left>
+
+    <!-- Região "center": área principal onde as sub-telas serão carregadas nas próximas aulas -->
+    <center>
+        <!-- fx:id="painelCentral" permite ao controller inserir conteúdo dinamicamente nesta área -->
+        <AnchorPane fx:id="painelCentral"
+                    style="-fx-background-color: #fafafa;"/>
+    </center>
+
+    <!-- Região "bottom": barra de status na parte inferior da tela -->
+    <bottom>
+        <HBox style="-fx-background-color: #e8f5e9; -fx-border-color: #c8e6c9;
+                     -fx-border-width: 1 0 0 0; -fx-padding: 4 16 4 16;">
+            <!-- fx:id="lblStatus" é atualizado pelo controller para indicar a seção ativa -->
+            <Label fx:id="lblStatus" text="Pronto" style="-fx-font-size: 11px; -fx-text-fill: #555;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
