@@ -3,6 +3,7 @@ package com.senac.demo.controllers;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
@@ -12,41 +13,44 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 // Controller da tela principal do sistema.
-// Gerencia a navegação pelo menu lateral e a área de conteúdo central.
+// Gerencia a navegação pelo menu lateral e carrega sub-telas no painelCentral.
 public class MainController {
 
     @FXML
-    private Label lblUsuario; // label no cabeçalho que exibirá o nome do usuário logado
+    private Label lblUsuario; // cabeçalho: exibe o nome do usuário logado
 
     @FXML
     private Label lblStatus; // barra de status na parte inferior da tela
 
     @FXML
-    private AnchorPane painelCentral; // painel central onde as sub-telas serão carregadas futuramente
+    private AnchorPane painelCentral; // área central onde as sub-telas são carregadas
+
+    // Chamado pelo LoginController logo após o login, antes de exibir a janela.
+    public void setUsuario(String nome) {
+        lblUsuario.setText("Olá, " + nome);
+    }
 
     // Chamado quando o usuário clica em "Funcionários" no menu lateral.
-    // Por enquanto apenas atualiza a barra de status (sub-tela será implementada nas próximas aulas).
+    // Carrega a tela de listagem de funcionários no painelCentral.
     @FXML
     void abrirFuncionarios(ActionEvent event) {
-        lblStatus.setText("Funcionários"); // indica na barra de status qual seção está ativa
+        carregarPainel("/com/senac/demo/funcionario-lista.fxml", "Funcionários");
     }
 
-    // Chamado quando o usuário clica em "Férias" no menu lateral.
+    // Placeholders para as próximas aulas — implementados na Aula 15
     @FXML
     void abrirFerias(ActionEvent event) {
-        lblStatus.setText("Férias");
+        lblStatus.setText("Férias — será implementado na Aula 15");
     }
 
-    // Chamado quando o usuário clica em "Avaliações" no menu lateral.
     @FXML
     void abrirAvaliacao(ActionEvent event) {
-        lblStatus.setText("Avaliações");
+        lblStatus.setText("Avaliações — será implementado na Aula 15");
     }
 
-    // Chamado quando o usuário clica em "Relatórios" no menu lateral.
     @FXML
     void abrirRelatorios(ActionEvent event) {
-        lblStatus.setText("Relatórios");
+        lblStatus.setText("Relatórios — será implementado na Aula 15");
     }
 
     // Chamado quando o usuário clica em "Sair".
@@ -55,17 +59,32 @@ public class MainController {
     void sair(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/com/senac/demo/login.fxml") // carrega o layout da tela de login
-            );
-            Parent root = loader.load(); // constrói os componentes do login.fxml
+                    getClass().getResource("/com/senac/demo/login.fxml"));
+            Parent root = loader.load();
 
-            Stage stage = (Stage) lblStatus.getScene().getWindow(); // obtém a janela atual
-            stage.setScene(new Scene(root, 420, 460)); // substitui o conteúdo pela tela de login
-            stage.setTitle("Sistema RH - Login"); // atualiza o título da janela
-            stage.setResizable(false);            // trava o redimensionamento novamente
-            stage.centerOnScreen();               // centraliza a janela
+            Stage stage = (Stage) lblStatus.getScene().getWindow();
+            stage.setScene(new Scene(root, 420, 460));
+            stage.setTitle("Sistema RH - Login");
+            stage.setResizable(false);
+            stage.centerOnScreen();
         } catch (IOException e) {
-            lblStatus.setText("Erro ao sair: " + e.getMessage()); // exibe o erro na barra de status
+            lblStatus.setText("Erro ao sair: " + e.getMessage());
+        }
+    }
+
+    // Carrega um arquivo FXML dentro do painelCentral substituindo o conteúdo anterior.
+    // As âncoras 0/0/0/0 fazem o conteúdo carregado preencher todo o AnchorPane.
+    private void carregarPainel(String fxmlPath, String titulo) {
+        try {
+            Node conteudo = FXMLLoader.load(getClass().getResource(fxmlPath));
+            AnchorPane.setTopAnchor(conteudo, 0.0);
+            AnchorPane.setBottomAnchor(conteudo, 0.0);
+            AnchorPane.setLeftAnchor(conteudo, 0.0);
+            AnchorPane.setRightAnchor(conteudo, 0.0);
+            painelCentral.getChildren().setAll(conteudo); // substitui o conteúdo anterior
+            lblStatus.setText(titulo);
+        } catch (IOException e) {
+            lblStatus.setText("Erro ao carregar " + titulo + ": " + e.getMessage());
         }
     }
 }
