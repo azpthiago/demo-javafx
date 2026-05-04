@@ -76,6 +76,32 @@ public class ConexaoDB {
                     id_departamento INTEGER REFERENCES departamento(id_departamento)
                 )
             """);
+
+            // Tabela de férias — adicionada na Aula 15.
+            // status controla o ciclo: AGENDADO → APROVADO ou CANCELADO.
+            st.execute("""
+                CREATE TABLE IF NOT EXISTS ferias(
+                    id_ferias      INTEGER PRIMARY KEY AUTOINCREMENT,
+                    id_funcionario INTEGER NOT NULL REFERENCES funcionario(id_funcionario),
+                    data_inicio    TEXT    NOT NULL,
+                    data_fim       TEXT    NOT NULL,
+                    dias_totais    INTEGER NOT NULL,
+                    status         TEXT    NOT NULL DEFAULT 'AGENDADO'
+                                   CHECK(status IN ('AGENDADO','APROVADO','CONCLUIDO','CANCELADO'))
+                )
+            """);
+
+            // Tabela de avaliações de desempenho — adicionada na Aula 15.
+            // nota é inteiro de 1 a 5 (CHECK garante a restrição no banco).
+            st.execute("""
+                CREATE TABLE IF NOT EXISTS avaliacao(
+                    id_avaliacao   INTEGER PRIMARY KEY AUTOINCREMENT,
+                    id_funcionario INTEGER NOT NULL REFERENCES funcionario(id_funcionario),
+                    data_avaliacao TEXT    NOT NULL,
+                    nota           INTEGER NOT NULL CHECK(nota BETWEEN 1 AND 5),
+                    observacoes    TEXT
+                )
+            """);
         }
     }
 

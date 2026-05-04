@@ -37,20 +37,22 @@ public class MainController {
         carregarPainel("/com/senac/demo/funcionario-lista.fxml", "Funcionários");
     }
 
-    // Placeholders para as próximas aulas — implementados na Aula 15
+    // Carrega a tela de registro de férias no painelCentral.
     @FXML
     void abrirFerias(ActionEvent event) {
-        lblStatus.setText("Férias — será implementado na Aula 15");
+        carregarPainel("/com/senac/demo/ferias.fxml", "Férias");
     }
 
+    // Carrega a tela de avaliação de desempenho no painelCentral.
     @FXML
     void abrirAvaliacao(ActionEvent event) {
-        lblStatus.setText("Avaliações — será implementado na Aula 15");
+        carregarPainel("/com/senac/demo/avaliacao.fxml", "Avaliações");
     }
 
+    // Carrega a tela de relatórios no painelCentral.
     @FXML
     void abrirRelatorios(ActionEvent event) {
-        lblStatus.setText("Relatórios — será implementado na Aula 15");
+        carregarPainel("/com/senac/demo/relatorios.fxml", "Relatórios");
     }
 
     // Chamado quando o usuário clica em "Sair".

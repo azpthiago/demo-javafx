@@ -27,6 +27,24 @@ public class FuncionarioDAO {
         }
     }
 
+    // Filtra funcionários por departamento e/ou status — usado pelo módulo de Relatórios.
+    // Parâmetros null indicam "sem filtro" para aquela dimensão.
+    public List<Funcionario> filtrar(Integer idDepartamento, String status) throws SQLException {
+        StringBuilder sb = new StringBuilder("""
+            SELECT f.*, d.nome AS nome_depto
+            FROM funcionario f
+            LEFT JOIN departamento d ON f.id_departamento = d.id_departamento
+            WHERE 1=1
+            """);
+        if (idDepartamento != null) sb.append(" AND f.id_departamento = ").append(idDepartamento);
+        if (status  != null)        sb.append(" AND f.status = '").append(status).append("'");
+        sb.append(" ORDER BY f.nome");
+        try (Statement st = ConexaoDB.getConexao().createStatement();
+             ResultSet rs = st.executeQuery(sb.toString())) {
+            return mapearLista(rs);
+        }
+    }
+
     // Busca por nome, CPF ou cargo usando LIKE — os três "?" recebem o mesmo valor com "%termo%".
     public List<Funcionario> buscar(String termo) throws SQLException {
         String sql = """

@@ -10,6 +10,12 @@ public class Departamento {
 
     public Departamento() {}
 
+    // Construtor de conveniência usado pelo RelatoriosController para criar a opção "Todos".
+    public Departamento(int idDepartamento, String nome) {
+        this.idDepartamento = idDepartamento;
+        this.nome = nome;
+    }
+
     public int    getIdDepartamento()              { return idDepartamento; }
     public void   setIdDepartamento(int id)        { this.idDepartamento = id; }
 

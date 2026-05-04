@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+    Tela de Férias — ferias.fxml
+    Carregada pelo MainController dentro do painelCentral ao clicar em "Ferias".
+    fx:controller vincula este arquivo ao FeriasController.
+-->
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.senac.demo.controllers.FeriasController"
+      spacing="14" style="-fx-padding: 24 28 24 28; -fx-background-color: #fafafa;">
+
+    <Label text="Registro de Ferias"
+           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1b5e20;"/>
+
+    <!-- Card do formulário de agendamento -->
+    <VBox spacing="12" style="-fx-background-color: white; -fx-padding: 16 20 16 20;
+                               -fx-border-color: #ddd; -fx-border-radius: 4;
+                               -fx-effect: dropshadow(gaussian, #ccc, 4, 0, 0, 1);">
+
+        <Label text="Novo Agendamento" style="-fx-font-weight: bold; -fx-text-fill: #555;"/>
+
+        <!--
+            GridPane de 4 colunas: coluna 0 e 2 são labels fixos,
+            coluna 1 e 3 crescem com a janela.
+        -->
+        <GridPane hgap="14" vgap="10">
+            <columnConstraints>
+                <ColumnConstraints minWidth="130"/>
+                <ColumnConstraints hgrow="ALWAYS" prefWidth="220"/>
+                <ColumnConstraints minWidth="100"/>
+                <ColumnConstraints hgrow="ALWAYS" prefWidth="220"/>
+            </columnConstraints>
+
+            <Label text="Funcionario *" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+            <!-- toString() de Funcionario exibe "Nome (CPF)" no ComboBox -->
+            <ComboBox fx:id="cbFuncionario" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                      maxWidth="Infinity" promptText="Selecione..."/>
+
+            <Label text="Data Inicio *" GridPane.rowIndex="0" GridPane.columnIndex="2" style="-fx-font-weight: bold;"/>
+            <DatePicker fx:id="dtInicio"  GridPane.rowIndex="0" GridPane.columnIndex="3" maxWidth="Infinity"/>
+
+            <Label text="Dias calculados:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <!-- lblDias é atualizado por listener nos DatePickers -->
+            <Label fx:id="lblDias" text="—" GridPane.rowIndex="1" GridPane.columnIndex="1"
+                   style="-fx-font-weight: bold; -fx-text-fill: #2e7d32; -fx-font-size: 14px;"/>
+
+            <Label text="Data Fim *"    GridPane.rowIndex="1" GridPane.columnIndex="2" style="-fx-font-weight: bold;"/>
+            <DatePicker fx:id="dtFim"   GridPane.rowIndex="1" GridPane.columnIndex="3" maxWidth="Infinity"/>
+        </GridPane>
+
+        <!-- Label de erro: invisível até que a validação falhe -->
+        <Label fx:id="lblErroForm" text="" visible="false"
+               style="-fx-text-fill: #c62828; -fx-font-size: 12px;"/>
+
+        <HBox spacing="8">
+            <Button text="Registrar Ferias" onAction="#registrar" prefHeight="32"
+                    style="-fx-background-color: #2e7d32; -fx-text-fill: white;
+                           -fx-font-weight: bold; -fx-cursor: hand;"/>
+            <Button text="Limpar" onAction="#limpar" prefHeight="32"
+                    style="-fx-background-color: transparent; -fx-border-color: #90a4ae;
+                           -fx-border-radius: 3; -fx-cursor: hand;"/>
+        </HBox>
+    </VBox>
+
+    <!-- Barra acima da tabela: título à esquerda, ações à direita -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="Registros" style="-fx-font-weight: bold; -fx-text-fill: #555;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Aprovar"   onAction="#aprovar"   prefHeight="28"
+                style="-fx-background-color: #1565c0; -fx-text-fill: white; -fx-cursor: hand;"/>
+        <Button text="Cancelar"  onAction="#cancelar"  prefHeight="28"
+                style="-fx-background-color: #b71c1c; -fx-text-fill: white; -fx-cursor: hand;"/>
+    </HBox>
+
+    <!-- VBox.vgrow="ALWAYS" faz a tabela preencher o espaço vertical restante -->
+    <TableView fx:id="tabela" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colFuncionario" text="Funcionario"  prefWidth="220"/>
+            <TableColumn fx:id="colInicio"      text="Inicio"       prefWidth="110"/>
+            <TableColumn fx:id="colFim"         text="Fim"          prefWidth="110"/>
+            <TableColumn fx:id="colDias"        text="Dias"         prefWidth="60"/>
+            <TableColumn fx:id="colStatus"      text="Status"       prefWidth="110"/>
+        </columns>
+    </TableView>
+
+    <Label fx:id="lblTotal" text="" style="-fx-text-fill: #777; -fx-font-size: 12px;"/>
+
+</VBox>
