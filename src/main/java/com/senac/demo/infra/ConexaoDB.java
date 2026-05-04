@@ -60,6 +60,22 @@ public class ConexaoDB {
                     descricao       TEXT
                 )
             """);
+
+            // Tabela de funcionários — adicionada na Aula 14.
+            // id_departamento é chave estrangeira: o PRAGMA foreign_keys garante a integridade.
+            st.execute("""
+                CREATE TABLE IF NOT EXISTS funcionario(
+                    id_funcionario  INTEGER PRIMARY KEY AUTOINCREMENT,
+                    nome            TEXT    NOT NULL,
+                    cpf             TEXT    NOT NULL UNIQUE,
+                    cargo           TEXT    NOT NULL,
+                    salario         REAL    DEFAULT 0,
+                    data_admissao   TEXT    NOT NULL,
+                    status          TEXT    NOT NULL DEFAULT 'ATIVO'
+                                    CHECK(status IN ('ATIVO','INATIVO')),
+                    id_departamento INTEGER REFERENCES departamento(id_departamento)
+                )
+            """);
         }
     }
 
@@ -76,6 +92,15 @@ public class ConexaoDB {
             st.execute("INSERT OR IGNORE INTO departamento (nome,descricao) VALUES ('Recursos Humanos','Gestão de pessoas')");
             st.execute("INSERT OR IGNORE INTO departamento (nome,descricao) VALUES ('Financeiro','Controladoria e finanças')");
             st.execute("INSERT OR IGNORE INTO departamento (nome,descricao) VALUES ('Operações','Processos operacionais')");
+
+            // Funcionários de exemplo — só insere se a tabela ainda estiver vazia
+            ResultSet rs = st.executeQuery("SELECT COUNT(*) FROM funcionario");
+            if (rs.next() && rs.getInt(1) == 0) {
+                st.execute("INSERT INTO funcionario (nome,cpf,cargo,salario,data_admissao,status,id_departamento) VALUES ('Ana Souza','11111111111','Analista de Sistemas',5800.00,'2023-03-01','ATIVO',1)");
+                st.execute("INSERT INTO funcionario (nome,cpf,cargo,salario,data_admissao,status,id_departamento) VALUES ('Carlos Lima','22222222222','Desenvolvedor Java',6500.00,'2022-07-15','ATIVO',1)");
+                st.execute("INSERT INTO funcionario (nome,cpf,cargo,salario,data_admissao,status,id_departamento) VALUES ('Maria Costa','33333333333','Analista de RH',4200.00,'2021-11-01','ATIVO',2)");
+                st.execute("INSERT INTO funcionario (nome,cpf,cargo,salario,data_admissao,status,id_departamento) VALUES ('João Pereira','44444444444','Contador',5100.00,'2020-05-20','ATIVO',3)");
+            }
         }
     }
 

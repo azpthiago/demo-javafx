@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+    Tela de Listagem de Funcionários — funcionario-lista.fxml
+    Carregada pelo MainController dentro do painelCentral ao clicar em "Funcionários".
+    fx:controller vincula este arquivo ao FuncionarioListaController.
+-->
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.senac.demo.controllers.FuncionarioListaController"
+      spacing="12" style="-fx-padding: 24 28 24 28; -fx-background-color: #fafafa;">
+
+    <!-- Título da seção -->
+    <Label text="Funcionários"
+           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1b5e20;"/>
+
+    <!-- Barra de ferramentas: busca à esquerda, ações à direita -->
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <!-- onAction="#buscar" aciona o método buscar() no controller ao pressionar Enter -->
+        <TextField fx:id="txtBusca" promptText="Buscar por nome, CPF ou cargo..."
+                   prefWidth="300" prefHeight="32" onAction="#buscar"/>
+        <Button text="Buscar"   onAction="#buscar"      prefHeight="32"
+                style="-fx-background-color: #546e7a; -fx-text-fill: white; -fx-cursor: hand;"/>
+        <Button text="Limpar"   onAction="#limparBusca" prefHeight="32"
+                style="-fx-background-color: transparent; -fx-border-color: #90a4ae;
+                       -fx-border-radius: 3; -fx-cursor: hand;"/>
+        <!-- Region com hgrow="ALWAYS" empurra os próximos botões para a direita -->
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="+ Novo"   onAction="#novo"     prefHeight="32"
+                style="-fx-background-color: #2e7d32; -fx-text-fill: white;
+                       -fx-font-weight: bold; -fx-cursor: hand;"/>
+        <Button text="Editar"   onAction="#editar"   prefHeight="32"
+                style="-fx-background-color: #1565c0; -fx-text-fill: white; -fx-cursor: hand;"/>
+        <Button text="Inativar" onAction="#inativar" prefHeight="32"
+                style="-fx-background-color: #b71c1c; -fx-text-fill: white; -fx-cursor: hand;"/>
+    </HBox>
+
+    <!-- TableView: fx:id das colunas são ligados ao controller via @FXML -->
+    <!-- VBox.vgrow="ALWAYS" faz a tabela ocupar todo o espaço vertical restante -->
+    <TableView fx:id="tabela" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colNome"   text="Nome"         prefWidth="200"/>
+            <TableColumn fx:id="colCpf"    text="CPF"          prefWidth="120"/>
+            <TableColumn fx:id="colCargo"  text="Cargo"        prefWidth="160"/>
+            <TableColumn fx:id="colDepto"  text="Departamento" prefWidth="160"/>
+            <TableColumn fx:id="colStatus" text="Status"       prefWidth="80"/>
+        </columns>
+    </TableView>
+
+    <!-- Rodapé com contador de registros -->
+    <Label fx:id="lblTotal" text="" style="-fx-text-fill: #777; -fx-font-size: 12px;"/>
+
+</VBox>

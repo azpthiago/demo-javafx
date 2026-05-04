@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+    Formulário de Cadastro/Edição — funcionario-form.fxml
+    Aberto como janela modal pelo FuncionarioListaController.
+    Compartilha o mesmo controller para "Novo" e "Editar" — o modo é definido por setFuncionario().
+-->
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.senac.demo.controllers.FuncionarioFormController"
+      spacing="16" style="-fx-padding: 24; -fx-background-color: white;">
+
+    <!-- lblTitulo muda dinamicamente: "Novo Funcionário" ou "Editar Funcionário" -->
+    <Label fx:id="lblTitulo" text="Funcionário"
+           style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #1b5e20;"/>
+
+    <!--
+        GridPane: organiza labels e campos em grade de 2 colunas.
+        Coluna 0 (label): largura fixa 120px. Coluna 1 (campo): cresce com a janela.
+    -->
+    <GridPane hgap="12" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints minWidth="120" prefWidth="120"/>
+            <ColumnConstraints hgrow="ALWAYS" prefWidth="280"/>
+        </columnConstraints>
+
+        <Label text="Nome *"           GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="txtNome"     GridPane.rowIndex="0" GridPane.columnIndex="1" prefHeight="32"/>
+
+        <Label text="CPF *"            GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="txtCpf"      GridPane.rowIndex="1" GridPane.columnIndex="1"
+                   promptText="Somente números" prefHeight="32"/>
+
+        <Label text="Cargo *"          GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="txtCargo"    GridPane.rowIndex="2" GridPane.columnIndex="1" prefHeight="32"/>
+
+        <Label text="Salário (R$)"     GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtSalario"  GridPane.rowIndex="3" GridPane.columnIndex="1"
+                   promptText="0.00"   prefHeight="32"/>
+
+        <Label text="Admissão *"       GridPane.rowIndex="4" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+        <!-- DatePicker: .getValue() retorna LocalDate -->
+        <DatePicker fx:id="dtAdmissao" GridPane.rowIndex="4" GridPane.columnIndex="1" maxWidth="Infinity"/>
+
+        <Label text="Departamento *"   GridPane.rowIndex="5" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+        <!-- toString() de Departamento exibe o nome automaticamente neste ComboBox -->
+        <ComboBox fx:id="cbDepto"      GridPane.rowIndex="5" GridPane.columnIndex="1" maxWidth="Infinity"/>
+
+        <Label text="Status"           GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <!-- ToggleGroup garante que só um RadioButton fique selecionado por vez -->
+        <HBox spacing="16"             GridPane.rowIndex="6" GridPane.columnIndex="1">
+            <RadioButton fx:id="rbAtivo"   text="Ativo">
+                <toggleGroup><ToggleGroup fx:id="grpStatus"/></toggleGroup>
+            </RadioButton>
+            <RadioButton fx:id="rbInativo" text="Inativo" toggleGroup="$grpStatus"/>
+        </HBox>
+    </GridPane>
+
+    <!-- Label de erro: inicialmente invisível, exibido pelo controller nas validações -->
+    <Label fx:id="lblErro" text="" visible="false"
+           style="-fx-text-fill: #c62828; -fx-font-size: 12px;" wrapText="true"/>
+
+    <!-- Botões alinhados à direita -->
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#cancelar" prefHeight="34" prefWidth="90"
+                style="-fx-cursor: hand;"/>
+        <Button text="Salvar"   onAction="#salvar"   prefHeight="34" prefWidth="90"
+                style="-fx-background-color: #2e7d32; -fx-text-fill: white;
+                       -fx-font-weight: bold; -fx-cursor: hand;"/>
+    </HBox>
+
+</VBox>

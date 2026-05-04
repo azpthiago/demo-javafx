@@ -1,20 +1,20 @@
 package com.senac.demo.controllers;
 
+import com.senac.demo.DAO.UsuarioDAO;
+import com.senac.demo.models.Usuario;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.sql.SQLException;
 
 // Controller da tela de login.
-// Cada controller está vinculado a um arquivo .fxml e gerencia os eventos (cliques, digitação) daquela tela.
-// A ligação entre o .fxml e este controller é feita pelo atributo fx:controller no arquivo FXML.
+// Substituímos a autenticação hardcoded pela consulta real ao banco via UsuarioDAO.
 public class LoginController {
 
     // @FXML indica que o atributo será preenchido automaticamente pelo FXMLLoader
@@ -25,61 +25,76 @@ public class LoginController {
     @FXML
     private PasswordField txtSenha; // campo de senha (exibe bolinhas no lugar das letras)
 
+    @FXML
+    private Label lblErro; // label de erro: inicialmente invisível
+
+    @FXML
+    private Button btnEntrar; // referência necessária para obter o Stage ao navegar
+
     // Chamado automaticamente pelo JavaFX logo após o FXMLLoader terminar de carregar o .fxml.
-    // Usado para configurações iniciais da tela antes que o usuário interaja.
     @FXML
     public void initialize() {
-        txtUsuario.requestFocus(); // coloca o cursor no campo usuário assim que a tela abre
+        lblErro.setVisible(false);
+        txtUsuario.requestFocus();
+        txtSenha.setOnAction(this::entrar); // Enter no campo senha dispara o login
     }
 
-    // Método chamado quando o usuário clica no botão "Entrar".
-    // A ligação com o botão é feita pelo atributo onAction="#entrar" no arquivo login.fxml.
+    // Método chamado quando o usuário clica no botão "Entrar" (ou pressiona Enter na senha).
     @FXML
     void entrar(ActionEvent event) {
-        String usuario = txtUsuario.getText().trim(); // lê o texto digitado e remove espaços das bordas
-        String senha   = txtSenha.getText().trim();   // lê a senha digitada e remove espaços das bordas
+        lblErro.setVisible(false);
+        String usuario = txtUsuario.getText().trim();
+        String senha   = txtSenha.getText().trim();
 
-        // Valida se os campos foram preenchidos antes de tentar o login
         if (usuario.isEmpty() || senha.isEmpty()) {
             mostrarErro("Preencha usuário e senha.");
-            return; // interrompe a execução do método para não prosseguir com campos vazios
+            return;
         }
 
-        // Autenticação simples por enquanto — substituir por DAO na aula 8
-        if (usuario.equals("admin") && senha.equals("1234")) {
-            abrirTelaPrincipal(event); // credenciais corretas: navega para a tela principal
-        } else {
-            mostrarErro("Usuário ou senha incorretos."); // exibe mensagem de erro
-            txtSenha.clear();          // limpa o campo senha por segurança
-            txtUsuario.requestFocus(); // volta o foco para o campo usuário
+        try {
+            // UsuarioDAO consulta o banco com PreparedStatement — evita SQL Injection
+            // Retorna o objeto Usuario se encontrar, ou null se as credenciais forem inválidas
+            Usuario logado = new UsuarioDAO().autenticar(usuario, senha);
+
+            if (logado == null) {
+                mostrarErro("Usuário ou senha incorretos.");
+                txtSenha.clear();
+                txtUsuario.requestFocus();
+                return;
+            }
+
+            abrirTelaPrincipal(logado.getNome()); // passa o nome para o cabeçalho da tela principal
+
+        } catch (SQLException e) {
+            mostrarErro("Erro de banco: " + e.getMessage());
         }
     }
 
     // Navega da tela de login para a tela principal do sistema.
     // Reutiliza o mesmo Stage (janela), apenas troca a cena (Scene) exibida.
-    private void abrirTelaPrincipal(ActionEvent event) {
+    private void abrirTelaPrincipal(String nomeUsuario) {
         try {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/com/senac/demo/main.fxml") // carrega o layout da tela principal
-            );
-            Parent root = loader.load(); // constrói os componentes definidos no main.fxml
+                getClass().getResource("/com/senac/demo/main.fxml"));
+            Parent root = loader.load();
 
-            Stage stage = (Stage) txtUsuario.getScene().getWindow(); // obtém a janela atual
-            stage.setScene(new Scene(root, 900, 600)); // substitui o conteúdo da janela pela tela principal
-            stage.setTitle("Sistema RH");  // atualiza o título da janela
-            stage.centerOnScreen();        // centraliza a janela no monitor
+            // Obtém o controller da tela principal para passar o nome do usuário logado
+            MainController ctrl = loader.getController();
+            ctrl.setUsuario(nomeUsuario);
+
+            Stage stage = (Stage) btnEntrar.getScene().getWindow();
+            stage.setScene(new Scene(root, 1000, 650));
+            stage.setTitle("Sistema RH");
+            stage.setResizable(true);
+            stage.centerOnScreen();
         } catch (IOException e) {
-            mostrarErro("Não foi possível abrir a tela principal.\n" + e.getMessage());
+            mostrarErro("Erro ao abrir tela principal: " + e.getMessage());
         }
     }
 
-    // Exibe um dialog de erro com a mensagem informada.
-    // Alert.AlertType.ERROR usa o ícone e estilo padrão de erro do sistema operacional.
-    private void mostrarErro(String mensagem) {
-        Alert alert = new Alert(Alert.AlertType.ERROR); // cria um dialog de erro
-        alert.setTitle("Erro");          // título da janela do dialog
-        alert.setHeaderText(null);       // remove o cabeçalho (deixa só a mensagem)
-        alert.setContentText(mensagem);  // define o texto exibido no dialog
-        alert.showAndWait();             // exibe o dialog e aguarda o usuário fechar antes de continuar
+    // Exibe a mensagem de erro no label abaixo dos campos.
+    private void mostrarErro(String msg) {
+        lblErro.setText(msg);
+        lblErro.setVisible(true);
     }
 }
